@@ -18,15 +18,21 @@ const openSettings = document.getElementById('open-settings');
 const closeSettings = document.getElementById('close-settings');
 const saveSettings = document.getElementById('save-settings');
 const apiKeyInput = document.getElementById('api-key-input');
+const modelInput = document.getElementById('model-input');
 
 openSettings.onclick = () => settingsModal.classList.remove('hidden');
 closeSettings.onclick = () => settingsModal.classList.add('hidden');
 
+// Load saved settings
 const savedKey = localStorage.getItem('openrouter_key');
 if (savedKey) apiKeyInput.value = savedKey;
 
+const savedModel = localStorage.getItem('custom_model');
+if (savedModel) modelInput.value = savedModel;
+
 saveSettings.onclick = () => {
     localStorage.setItem('openrouter_key', apiKeyInput.value);
+    localStorage.setItem('custom_model', modelInput.value);
     settingsModal.classList.add('hidden');
     alert('Configuration saved! 🥧');
 };
@@ -44,6 +50,7 @@ async function runAI(instruction, execute = false) {
     executionArea.classList.add('hidden');
 
     const apiKey = localStorage.getItem('openrouter_key');
+    const customModel = localStorage.getItem('custom_model') || 'google/gemini-2.0-flash-001';
 
     try {
         const response = await fetch('/api/proxy', {
@@ -52,6 +59,7 @@ async function runAI(instruction, execute = false) {
             body: JSON.stringify({
                 apiKey: apiKey,
                 prompt: instruction,
+                model: customModel,
                 execute: execute
             })
         });
@@ -62,7 +70,7 @@ async function runAI(instruction, execute = false) {
         outputText.textContent = data.prompt;
         if (execute && data.execution) {
             executionArea.classList.remove('hidden');
-            executionText.innerHTML = data.execution;
+            executionText.textContent = data.execution;
         }
         resultArea.classList.remove('hidden');
     } catch (e) {
@@ -75,8 +83,10 @@ async function runAI(instruction, execute = false) {
 // Button Handlers
 document.getElementById('generate-btn').onclick = () => {
     const topic = document.getElementById('prompt-input').value;
+    const category = document.getElementById('category-select').value;
+    const tone = document.getElementById('tone-select').value;
     if (!topic) return alert('Please enter a topic');
-    runAI(`Generate a professional AI prompt for: ${topic}`);
+    runAI(`Act as a world-class prompt engineer. Create a high-performance AI prompt about: ${topic}. Category: ${category}, Tone: ${tone}. Output only the final engineered prompt.`);
 };
 
 document.getElementById('execute-btn').onclick = () => {
@@ -87,19 +97,23 @@ document.getElementById('execute-btn').onclick = () => {
 
 document.getElementById('generate-coding-btn').onclick = () => {
     const lang = document.getElementById('coding-lang').value;
+    const type = document.getElementById('coding-type').value;
     const req = document.getElementById('coding-input').value;
-    runAI(`Generate a coding prompt for ${lang} to solve: ${req}`);
+    if (!req) return alert('Please enter requirements');
+    runAI(`Create a professional coding prompt for ${lang} (${type}) to implement: ${req}. Focus on clean code and best practices.`);
 };
 
 document.getElementById('generate-image-btn').onclick = () => {
     const desc = document.getElementById('image-input').value;
     const style = document.getElementById('image-style').value;
-    runAI(`Generate a detailed image prompt in ${style} style for: ${desc}`);
+    if (!desc) return alert('Please enter description');
+    runAI(`Create a highly detailed, descriptive AI image prompt in ${style} style for: ${desc}. Focus on lighting, composition, and artistic details.`);
 };
 
 document.getElementById('analyze-btn').onclick = () => {
     const url = document.getElementById('analyze-input').value;
-    runAI(`Analyze this image URL and generate a prompt that recreates it: ${url}`);
+    if (!url) return alert('Please enter image URL');
+    runAI(`Analyze this image URL and generate a prompt that would recreate this exact visual: ${url}`);
 };
 
 // Copy Logic

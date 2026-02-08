@@ -162,16 +162,23 @@
                     <h2>Configuration</h2>
                     <button id="close-settings" class="icon-btn"><i data-lucide="x"></i></button>
                 </div>
-                <div class="input-section">
-                    <label>OpenRouter API Key</label>
-                    <input type="password" id="api-key-input" placeholder="sk-or-v1-...">
+                <div class="modal-body" style="display: flex; flex-direction: column; gap: 20px;">
+                    <div class="input-section">
+                        <label>OpenRouter API Key</label>
+                        <input type="password" id="api-key-input" placeholder="sk-or-v1-...">
+                    </div>
+                    <div class="input-section">
+                        <label>Custom Model (Optional)</label>
+                        <input type="text" id="model-input" placeholder="google/gemini-2.0-flash-001">
+                        <p style="font-size: 0.75rem; color: #888; margin-top: 5px;">OpenRouter မှာ သုံးချင်တဲ့ model နာမည်ကို ဒီမှာ ထည့်ပေးပါ။</p>
+                    </div>
+                    <button id="save-settings" class="btn-primary">Save Configuration</button>
                 </div>
-                <button id="save-settings" class="btn-primary">Save Config</button>
             </div>
         </div>
 
         <footer class="app-footer">
-            <p>ZTH Coder Premium V8.0 | Powered by Thar Gyi & Ko Paing 🥧</p>
+            <p>ZTH Coder Premium V8.1 | Powered by Thar Gyi & Ko Paing 🥧</p>
         </footer>
     </div>
 

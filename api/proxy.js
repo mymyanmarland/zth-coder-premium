@@ -2,38 +2,48 @@
 export default async function handler(req, res) {
     if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
-    const { apiKey, prompt, execute } = req.body;
-    const finalKey = apiKey || process.env.GEMINI_API_KEY; // Using Sk-or key
+    const { apiKey, prompt, model, execute } = req.body;
+    const finalKey = apiKey || process.env.GEMINI_API_KEY; 
+    const finalModel = model || 'google/gemini-2.0-flash-001';
 
     if (!finalKey) return res.status(400).json({ error: 'API Key missing' });
 
     try {
-        // Simple mock for demo: In production, this would call OpenRouter twice for execute mode
         const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
             method: 'POST',
             headers: {
                 'Authorization': `Bearer ${finalKey}`,
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                'HTTP-Referer': 'https://zth-coder-premium.vercel.app',
+                'X-Title': 'ZTH Coder Premium'
             },
             body: JSON.stringify({
-                model: 'google/gemini-2.0-flash-001',
+                model: finalModel,
                 messages: [{ role: 'user', content: prompt }]
             })
         });
 
         const data = await response.json();
-        const aiText = data.choices[0].message.content;
+        
+        if (data.error) {
+            return res.status(response.status).json({ error: data.error.message || 'API Error' });
+        }
 
+        const aiText = data.choices[0].message.content;
         let result = { prompt: aiText };
         
         if (execute) {
-            // Second call for execution
             const execResponse = await fetch('https://openrouter.ai/api/v1/chat/completions', {
                 method: 'POST',
-                headers: { 'Authorization': `Bearer ${finalKey}`, 'Content-Type': 'application/json' },
+                headers: { 
+                    'Authorization': `Bearer ${finalKey}`, 
+                    'Content-Type': 'application/json',
+                    'HTTP-Referer': 'https://zth-coder-premium.vercel.app',
+                    'X-Title': 'ZTH Coder Premium'
+                },
                 body: JSON.stringify({
-                    model: 'google/gemini-2.0-flash-001',
-                    messages: [{ role: 'user', content: `Please fulfill/execute this prompt: ${aiText}` }]
+                    model: finalModel,
+                    messages: [{ role: 'user', content: `Execute/fulfill this prompt: ${aiText}` }]
                 })
             });
             const execData = await execResponse.json();
