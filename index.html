@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZTH Coder - Premium AI Studio</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-grid">
+    <div class="star-field" id="star-field"></div>
+    
+    <div class="container">
+        <header class="app-header">
+            <div class="logo-area">
+                <h1 class="text-gradient">ZTH Coder 🚀</h1>
+                <p class="subtitle">AI Prompt Architect & Premium Studio</p>
+            </div>
+            <div class="header-actions">
+                <button id="open-settings" class="icon-btn" title="Settings">
+                    <i data-lucide="settings"></i>
+                </button>
+            </div>
+        </header>
+
+        <nav class="tab-nav glass">
+            <button class="tab-link active" data-tab="generator"><i data-lucide="sparkles"></i> <span>Generator</span></button>
+            <button class="tab-link" data-tab="coding"><i data-lucide="code-2"></i> <span>Coding</span></button>
+            <button class="tab-link" data-tab="image"><i data-lucide="image"></i> <span>Image AI</span></button>
+            <button class="tab-link" data-tab="video"><i data-lucide="video"></i> <span>Video</span></button>
+            <button class="tab-link" data-tab="poster"><i data-lucide="layout"></i> <span>Ad Poster</span></button>
+            <button class="tab-link" data-tab="analyze"><i data-lucide="scan-eye"></i> <span>Analyze</span></button>
+        </nav>
+
+        <main class="main-content">
+            <!-- Generator Tab -->
+            <section id="tab-generator" class="tab-content active">
+                <div class="input-card glass glow-border">
+                    <div class="input-grid">
+                        <div class="input-section">
+                            <label class="section-label">Category</label>
+                            <select id="category-select" class="custom-select">
+                                <option value="general">🌐 General Purpose</option>
+                                <option value="writing">✍️ Content Writing</option>
+                                <option value="marketing">📢 Marketing & Ads</option>
+                                <option value="education">📚 Teaching</option>
+                            </select>
+                        </div>
+                        <div class="input-section">
+                            <label class="section-label">Tone</label>
+                            <select id="tone-select" class="custom-select">
+                                <option value="Professional">Professional</option>
+                                <option value="Casual">Casual</option>
+                                <option value="Technical">Technical</option>
+                                <option value="Creative">Creative</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="input-section">
+                        <label class="section-label">Topic / Subject</label>
+                        <input type="text" id="prompt-input" placeholder="ဘာအကြောင်းအရာ ရေးခိုင်းချင်တာလဲ..." class="main-input">
+                    </div>
+                    <div class="button-group">
+                        <button id="generate-btn" class="btn-primary">Generate Prompt</button>
+                        <button id="execute-btn" class="btn-secondary">Generate + Execute</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Coding Tab -->
+            <section id="tab-coding" class="tab-content">
+                <div class="input-card glass glow-border">
+                    <div class="input-grid">
+                        <div class="input-section">
+                            <label class="section-label">Language</label>
+                            <select id="coding-lang" class="custom-select">
+                                <option value="React">React</option>
+                                <option value="Python">Python</option>
+                                <option value="JavaScript">JavaScript</option>
+                                <option value="TypeScript">TypeScript</option>
+                            </select>
+                        </div>
+                        <div class="input-section">
+                            <label class="section-label">Task Type</label>
+                            <select id="coding-type" class="custom-select">
+                                <option value="Feature">Build Feature</option>
+                                <option value="Debug">Debug / Fix</option>
+                                <option value="Refactor">Refactor</option>
+                                <option value="API">API Integration</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="input-section">
+                        <label class="section-label">Requirements</label>
+                        <textarea id="coding-input" placeholder="အသေးစိတ် ရေးပေးပါ..." rows="3"></textarea>
+                    </div>
+                    <button id="generate-coding-btn" class="btn-primary">Generate Logic</button>
+                </div>
+            </section>
+
+            <!-- Image Tab -->
+            <section id="tab-image" class="tab-content">
+                <div class="input-card glass glow-border">
+                    <div class="input-section">
+                        <label class="section-label">Art Style</label>
+                        <select id="image-style" class="custom-select">
+                            <option value="cinematic">Cinematic</option>
+                            <option value="anime">Anime</option>
+                            <option value="photorealistic">Photorealistic</option>
+                            <option value="digital-art">Digital Art</option>
+                        </select>
+                    </div>
+                    <div class="input-section">
+                        <label class="section-label">Description</label>
+                        <textarea id="image-input" placeholder="ဘယ်လိုပုံမျိုး ထုတ်ချင်တာလဲ..." rows="3"></textarea>
+                    </div>
+                    <button id="generate-image-btn" class="btn-primary">Generate Image Prompt</button>
+                </div>
+            </section>
+
+            <!-- Analyze Tab -->
+            <section id="tab-analyze" class="tab-content">
+                <div class="input-card glass glow-border">
+                    <div class="input-section">
+                        <label class="section-label">Image URL to Analyze</label>
+                        <input type="text" id="analyze-input" placeholder="Paste Image URL here..." class="main-input">
+                    </div>
+                    <button id="analyze-btn" class="btn-primary">Analyze to Prompt</button>
+                </div>
+            </section>
+
+            <!-- Loader -->
+            <div id="loader" class="hidden">
+                <div class="spinner"></div>
+                <p>Architecting...</p>
+            </div>
+
+            <!-- Result Area -->
+            <div id="result-area" class="hidden">
+                <div class="result-card glass glow-border">
+                    <div class="result-header">
+                        <h3 id="result-title">Result</h3>
+                        <button id="copy-btn" class="icon-btn-text"><i data-lucide="copy"></i> Copy</button>
+                    </div>
+                    <div class="result-body">
+                        <pre id="output-text"></pre>
+                    </div>
+                    <div id="execution-area" class="hidden">
+                        <div class="divider"></div>
+                        <label class="section-label">AI Execution Result</label>
+                        <div class="execution-body" id="execution-text"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Settings Modal -->
+        <div id="settings-modal" class="modal hidden">
+            <div class="modal-content glass glow-border">
+                <div class="modal-header">
+                    <h2>Configuration</h2>
+                    <button id="close-settings" class="icon-btn"><i data-lucide="x"></i></button>
+                </div>
+                <div class="input-section">
+                    <label>OpenRouter API Key</label>
+                    <input type="password" id="api-key-input" placeholder="sk-or-v1-...">
+                </div>
+                <button id="save-settings" class="btn-primary">Save Config</button>
+            </div>
+        </div>
+
+        <footer class="app-footer">
+            <p>ZTH Coder Premium V8.0 | Powered by Thar Gyi & Ko Paing 🥧</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>
