@@ -164,13 +164,25 @@
                 </div>
                 <div class="modal-body" style="display: flex; flex-direction: column; gap: 20px;">
                     <div class="input-section">
-                        <label>OpenRouter API Key</label>
+                        <label class="section-label">OpenRouter API Key</label>
                         <input type="password" id="api-key-input" placeholder="sk-or-v1-...">
                     </div>
                     <div class="input-section">
-                        <label>Custom Model (Optional)</label>
-                        <input type="text" id="model-input" placeholder="google/gemini-2.0-flash-001">
-                        <p style="font-size: 0.75rem; color: #888; margin-top: 5px;">OpenRouter မှာ သုံးချင်တဲ့ model နာမည်ကို ဒီမှာ ထည့်ပေးပါ။</p>
+                        <label class="section-label">Select Model</label>
+                        <select id="model-select-dropdown" class="custom-select">
+                            <option value="google/gemini-2.0-flash-001">Gemini 2.0 Flash (Fast)</option>
+                            <option value="google/gemini-pro-1.5">Gemini 1.5 Pro</option>
+                            <option value="anthropic/claude-3-haiku">Claude 3 Haiku</option>
+                            <option value="anthropic/claude-3.5-sonnet">Claude 3.5 Sonnet</option>
+                            <option value="openai/gpt-4o-mini">GPT-4o Mini</option>
+                            <option value="meta-llama/llama-3.3-70b-instruct">Llama 3.3 70B</option>
+                            <option value="deepseek/deepseek-chat">DeepSeek Chat</option>
+                            <option value="custom">-- Custom Model Name --</option>
+                        </select>
+                    </div>
+                    <div class="input-section hidden" id="custom-model-wrapper">
+                        <label class="section-label">Custom Model Name</label>
+                        <input type="text" id="model-input" placeholder="e.g., mistralai/mistral-7b-instruct">
                     </div>
                     <button id="save-settings" class="btn-primary">Save Configuration</button>
                 </div>
@@ -178,7 +190,7 @@
         </div>
 
         <footer class="app-footer">
-            <p>ZTH Coder Premium V8.1 | Powered by Thar Gyi & Ko Paing 🥧</p>
+            <p>ZTH Coder Premium V8.2 | Powered by Thar Gyi & Ko Paing 🥧</p>
         </footer>
     </div>
 

@@ -18,21 +18,49 @@ const openSettings = document.getElementById('open-settings');
 const closeSettings = document.getElementById('close-settings');
 const saveSettings = document.getElementById('save-settings');
 const apiKeyInput = document.getElementById('api-key-input');
+const modelSelectDropdown = document.getElementById('model-select-dropdown');
 const modelInput = document.getElementById('model-input');
+const customModelWrapper = document.getElementById('custom-model-wrapper');
 
 openSettings.onclick = () => settingsModal.classList.remove('hidden');
 closeSettings.onclick = () => settingsModal.classList.add('hidden');
+
+// Toggle custom model input
+modelSelectDropdown.onchange = () => {
+    if (modelSelectDropdown.value === 'custom') {
+        customModelWrapper.classList.remove('hidden');
+    } else {
+        customModelWrapper.classList.add('hidden');
+    }
+};
 
 // Load saved settings
 const savedKey = localStorage.getItem('openrouter_key');
 if (savedKey) apiKeyInput.value = savedKey;
 
-const savedModel = localStorage.getItem('custom_model');
-if (savedModel) modelInput.value = savedModel;
+const savedModel = localStorage.getItem('custom_model') || 'google/gemini-2.0-flash-001';
+// Check if saved model is in dropdown
+let inDropdown = false;
+Array.from(modelSelectDropdown.options).forEach(opt => {
+    if (opt.value === savedModel) {
+        modelSelectDropdown.value = savedModel;
+        inDropdown = true;
+    }
+});
+
+if (!inDropdown && savedModel) {
+    modelSelectDropdown.value = 'custom';
+    customModelWrapper.classList.remove('hidden');
+    modelInput.value = savedModel;
+}
 
 saveSettings.onclick = () => {
+    let finalModel = modelSelectDropdown.value;
+    if (finalModel === 'custom') {
+        finalModel = modelInput.value;
+    }
     localStorage.setItem('openrouter_key', apiKeyInput.value);
-    localStorage.setItem('custom_model', modelInput.value);
+    localStorage.setItem('custom_model', finalModel);
     settingsModal.classList.add('hidden');
     alert('Configuration saved! 🥧');
 };
